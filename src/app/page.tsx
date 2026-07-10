@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2, Zap, Shield, Users, FileText, BarChart3 } fro
 export const metadata = {
   title: 'FlowBill — Sistema de gestión de proyectos y facturación para agencias',
   description: 'Convierte el caos de Excel y WhatsApp en un sistema que automatiza tu operación. 7 módulos en producción: dashboard, clientes, proyectos, kanban, facturación, reportes y portal del cliente.',
-  alternates: { canonical: 'https://flow-bill-tau.vercel.app/' },
+  alternates: { canonical: 'https://flowbill-web.vercel.app/' },
 }
 
 export default function LandingPage() {

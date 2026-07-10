@@ -3,7 +3,7 @@ import './globals.css'
 import { Analytics } from '@/components/Analytics'
 import { FloatingWhatsApp } from '@/components/ui/FloatingWhatsApp'
 
-const SITE_URL = 'https://flow-bill-tau.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://flowbill-web.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
