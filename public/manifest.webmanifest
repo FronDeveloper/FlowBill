@@ -1,0 +1,45 @@
+{
+  "name": "FlowBill — Gestión de proyectos y facturación",
+  "short_name": "FlowBill",
+  "description": "Sistema integral de gestión de proyectos y facturación para agencias creativas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "es-CO",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Iniciar sesión",
+      "url": "/login",
+      "description": "Acceder al sistema"
+    },
+    {
+      "name": "Ver landing",
+      "url": "/",
+      "description": "Página principal de FlowBill"
+    }
+  ]
+}

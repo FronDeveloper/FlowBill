@@ -22,6 +22,26 @@ function getProjectProgress(projectId: string) {
   return calculateProgress(tasks.length, done)
 }
 
+// ─── Helpers de fecha dinámica ────────────────────────────────────────────
+const MESES_ES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+]
+
+function getMesActualLabel(): string {
+  const now = new Date()
+  return `${MESES_ES[now.getMonth()]} ${now.getFullYear()}`
+}
+
+function getFechaInicioMesActual(): string {
+  const now = new Date()
+  return new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10)
+}
+
+function getFechaHoy(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null
   return (
@@ -35,16 +55,21 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 }
 
 export default function DashboardPage() {
+  // ─── Fechas dinámicas (no más "abril 2025" hardcodeado) ────────────────
+  const fechaInicioMes = getFechaInicioMesActual()
+  const fechaHoy = getFechaHoy()
+  const mesActualLabel = getMesActualLabel()
+
   const activeProjects = DEMO_PROJECTS.filter(p => p.status === 'en_progreso').length
   const monthRevenue = DEMO_INVOICES
-    .filter(f => f.status === 'pagada' && f.issue_date >= '2025-04-01')
+    .filter(f => f.status === 'pagada' && f.issue_date >= fechaInicioMes)
     .reduce((a, f) => a + f.total, 0)
   const pendingInvoices = DEMO_INVOICES.filter(f => ['enviada', 'vencida'].includes(f.status)).length
-  const overdueTasks = DEMO_TASKS.filter(t => t.status !== 'listo' && (t.due_date ?? '') < '2025-04-20').length
+  const overdueTasks = DEMO_TASKS.filter(t => t.status !== 'listo' && (t.due_date ?? '') < fechaHoy).length
 
   const kpis = [
     { label: 'Proyectos activos',    value: activeProjects,          sub: 'en progreso',      icon: FolderKanban, color: 'text-blue-600',   bg: 'bg-blue-50' },
-    { label: 'Ingresos del mes',     value: formatCOPShort(monthRevenue), sub: 'abril 2025', icon: DollarSign,   color: 'text-green-600',  bg: 'bg-green-50' },
+    { label: 'Ingresos del mes',     value: formatCOPShort(monthRevenue), sub: mesActualLabel, icon: DollarSign,   color: 'text-green-600',  bg: 'bg-green-50' },
     { label: 'Facturas pendientes',  value: pendingInvoices,         sub: 'por cobrar',        icon: FileText,     color: 'text-yellow-600', bg: 'bg-yellow-50' },
     { label: 'Tareas vencidas',      value: overdueTasks,            sub: 'requieren atención',icon: Clock,        color: 'text-red-600',    bg: 'bg-red-50' },
   ]

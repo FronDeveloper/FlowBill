@@ -58,12 +58,40 @@ export default function LoginPage() {
     e.preventDefault()
     if (!leadEmail) return
 
-    // En producción: enviar a tu API endpoint /api/leads
-    // Por ahora: guardar en localStorage como tracking
+    // ─── Guardar lead en localStorage (backup local) ────────────────────
     try {
       const existingLeads = JSON.parse(localStorage.getItem('flowbill_leads') || '[]')
-      existingLeads.push({ email: leadEmail, timestamp: new Date().toISOString() })
+      existingLeads.push({
+        email: leadEmail,
+        timestamp: new Date().toISOString(),
+        source: 'login_modal',
+      })
       localStorage.setItem('flowbill_leads', JSON.stringify(existingLeads))
+    } catch (err) {
+      console.error('Error guardando lead en localStorage:', err)
+    }
+
+    // ─── Enviar lead al backend (Supabase vía API) ──────────────────────
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: leadEmail,
+          source: 'login_modal',
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        console.error('Error del servidor:', data.error)
+        // Continuamos: el lead se guardó en localStorage como fallback
+      } else {
+        console.log('✅ Lead guardado en Supabase:', data.message)
+      }
 
       // Track en Google Analytics (cuando lo tengas instalado)
       if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -72,16 +100,18 @@ export default function LoginPage() {
           event_label: 'login_page_modal',
         })
       }
-
-      setLeadSent(true)
-      setTimeout(() => {
-        setShowLeadModal(false)
-        setLeadSent(false)
-        setLeadEmail('')
-      }, 2500)
     } catch (err) {
-      console.error('Error saving lead:', err)
+      console.error('Error enviando lead al backend:', err)
+      // Continuamos: el lead se guardó en localStorage
     }
+
+    // ─── Mostrar confirmación al usuario ────────────────────────────────
+    setLeadSent(true)
+    setTimeout(() => {
+      setShowLeadModal(false)
+      setLeadSent(false)
+      setLeadEmail('')
+    }, 2500)
   }
 
   return (

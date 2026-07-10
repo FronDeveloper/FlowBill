@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Analytics } from '@/components/Analytics'
+import { FloatingWhatsApp } from '@/components/ui/FloatingWhatsApp'
 
 const SITE_URL = 'https://flow-bill-tau.vercel.app'
 
@@ -88,6 +89,7 @@ export default function RootLayout({
       <body>
         {children}
         <Analytics />
+        <FloatingWhatsApp />
       </body>
     </html>
   )
