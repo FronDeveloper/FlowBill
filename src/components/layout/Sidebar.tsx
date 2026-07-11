@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { Avatar } from '@/components/ui/Avatar'
+import { LogoIcon } from '@/components/ui/Logo'
 import { DEMO_TEAM } from '@/lib/seed-data'
 import {
   LayoutDashboard, Users, FolderKanban, SquareKanban,
@@ -28,15 +29,13 @@ export function Sidebar() {
     <aside className="w-56 min-h-screen bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
       {/* Logo */}
       <div className="px-4 py-4 border-b border-gray-100">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-            <FileText size={15} className="text-white" />
-          </div>
+        <Link href="/dashboard" className="flex items-center gap-2.5">
+          <LogoIcon size={32} />
           <div>
             <div className="text-sm font-extrabold text-gray-900 tracking-tight">FlowBill</div>
             <div className="text-[9px] text-gray-400 font-medium -mt-0.5">Agency Suite</div>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Navigation */}

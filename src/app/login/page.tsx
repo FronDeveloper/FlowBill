@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { FileText, ArrowRight, Sparkles, X } from 'lucide-react'
+import { ArrowRight, Sparkles, X } from 'lucide-react'
+import { Logo } from '@/components/ui/Logo'
 
 const DEMO_MODE =
   !process.env.NEXT_PUBLIC_SUPABASE_URL ||
@@ -88,12 +89,11 @@ export default function LoginPage() {
 
       if (!response.ok) {
         console.error('Error del servidor:', data.error)
-        // Continuamos: el lead se guardó en localStorage como fallback
       } else {
         console.log('✅ Lead guardado en Supabase:', data.message)
       }
 
-      // Track en Google Analytics (cuando lo tengas instalado)
+      // Track en Google Analytics
       if (typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'lead_captured', {
           event_category: 'engagement',
@@ -102,7 +102,6 @@ export default function LoginPage() {
       }
     } catch (err) {
       console.error('Error enviando lead al backend:', err)
-      // Continuamos: el lead se guardó en localStorage
     }
 
     // ─── Mostrar confirmación al usuario ────────────────────────────────
@@ -119,13 +118,8 @@ export default function LoginPage() {
       <div className="w-96 relative z-10">
         {/* Logo */}
         <div className="text-center mb-8">
-          <a href="/" className="inline-flex items-center gap-2.5 mb-2">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-              <FileText className="text-white" size={20} />
-            </div>
-            <span className="text-2xl font-extrabold text-gray-900 tracking-tight">FlowBill</span>
-          </a>
-          <p className="text-gray-500 text-sm">Gestión de proyectos y facturación</p>
+          <Logo href="/" size={48} />
+          <p className="text-gray-500 text-sm mt-2">Gestión de proyectos y facturación</p>
         </div>
 
         {/* Card */}

@@ -63,14 +63,19 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  // ─── Favicons actualizados con nombres de realfavicongenerator ────────
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
     ],
-    apple: '/apple-touch-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
-  manifest: '/manifest.webmanifest',
+  manifest: '/site.webmanifest',
 }
 
 export const viewport: Viewport = {

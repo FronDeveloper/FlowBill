@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: '*.supabase.co' },
-    ],
+    // Permite usar next/image con archivos locales de /public
+    // sin necesidad de configurar dominios remotos
+    unoptimized: true,
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

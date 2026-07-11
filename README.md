@@ -1,193 +1,166 @@
-# FlowBill 🧾
+# 🔧 Integración Logo Oficial FlowBill
 
-Sistema de gestión de proyectos y facturación para agencias creativas y consultoras.
-
-## Stack
-
-- **Frontend**: Next.js 14 (App Router) + TypeScript + Tailwind CSS
-- **Base de datos**: Supabase (PostgreSQL)
-- **Auth**: Supabase Auth
-- **Gráficas**: Recharts
-- **PDF**: jsPDF + jspdf-autotable
-- **Email**: Resend
-- **Deploy**: Vercel
+**Archivos completos para reemplazar y usar el logo oficial en todo el proyecto.**
 
 ---
 
-## 🚀 Correr en desarrollo
+## 📦 Contenido del ZIP
 
-### 1. Instalar dependencias
-
-```bash
-npm install
+```
+flowbill-logo-integration/
+├── next.config.mjs                              ← Configurar next/image
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                             ← Landing con Logo en footer
+│   │   └── login/page.tsx                       ← Login con Logo arriba
+│   ├── components/
+│   │   ├── layout/Sidebar.tsx                   ← Sidebar con Logo arriba
+│   │   └── ui/Logo.tsx                          ← Componente Logo reutilizable
 ```
 
-### 2. Configurar variables de entorno
+**Total:** 5 archivos para reemplazar/crear
+
+---
+
+## 🚀 Plan de acción (10 min)
+
+### Paso 1: Descomprimir y reemplazar (5 min)
 
 ```bash
-cp .env.local.example .env.local
+cd C:\Users\Asus\flowbill
+unzip -o flowbill-logo-integration.zip
 ```
 
-Edita `.env.local` con tus credenciales de Supabase y Resend.
+**Archivos a reemplazar:**
+- `next.config.mjs` (raíz del proyecto)
+- `src/app/page.tsx`
+- `src/app/login/page.tsx`
+- `src/components/layout/Sidebar.tsx`
+- `src/components/ui/Logo.tsx` (nuevo)
 
-> **Modo demo**: Si no tienes Supabase configurado aún, la app funciona con datos en memoria. Usa las credenciales demo:
-> - Email: `admin@flowbill.co`
-> - Contraseña: `demo2026`
+### Paso 2: Verificar que `logo.png` esté en public/ (1 min)
 
-### 3. Correr el servidor
+```bash
+dir public\logo.png
+```
+
+Si no existe, súbelo desde donde lo descargaste.
+
+### Paso 3: Probar en local (2 min)
 
 ```bash
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+Abre http://localhost:3000 y verifica:
 
----
+| Test | Qué esperar |
+|------|-------------|
+| Landing cargada | Logo azul en footer (no ícono FileText genérico) |
+| Click "Probar demo gratis" | Va a /login |
+| Login cargado | Logo oficial arriba del formulario |
+| Login con admin@flowbill.co / demo2026 | Entra al dashboard |
+| Sidebar admin | Logo oficial arriba a la izquierda |
 
-## 🗄️ Configurar Supabase
-
-### 1. Crear proyecto en [supabase.com](https://supabase.com)
-
-### 2. Ejecutar el schema
-
-En el SQL Editor de Supabase, ejecuta el contenido de `supabase/schema.sql`.
-
-### 3. Cargar datos de prueba
-
-Ejecuta `supabase/seed.sql` para cargar los 8 clientes, 12 proyectos, 35 tareas y 15 facturas ficticias.
-
-### 4. Crear usuario demo
-
-En **Authentication → Users**, crea:
-- Email: `admin@flowbill.co`
-- Password: `demo2026`
-
-### 5. Actualizar `.env.local`
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-anon-key
-```
-
----
-
-## 📦 Módulos
-
-| Módulo | Ruta | Descripción |
-|--------|------|-------------|
-| Dashboard | `/dashboard` | KPIs, gráfica de ingresos, actividad |
-| Clientes | `/clients` | CRUD completo con historial |
-| Proyectos | `/projects` | Gestión con barra de progreso |
-| Kanban | `/kanban` | Tablero drag & drop por proyecto |
-| Facturación | `/invoices` | Facturas con vista PDF, IVA 19% |
-| Reportes | `/reports` | Gráficas financieras |
-| Configuración | `/settings` | Empresa, equipo, plantilla |
-
----
-
-## 🏗️ Estructura del proyecto
-
-```
-src/
-├── app/
-│   ├── dashboard/page.tsx
-│   ├── clients/page.tsx
-│   ├── projects/page.tsx
-│   ├── kanban/page.tsx
-│   ├── invoices/page.tsx
-│   ├── reports/page.tsx
-│   ├── settings/page.tsx
-│   └── login/page.tsx
-├── components/
-│   ├── ui/          # Badge, Avatar, ProgressBar, Modal
-│   └── layout/      # Sidebar, AppLayout
-├── lib/
-│   ├── supabase/    # client.ts, server.ts
-│   ├── utils.ts     # formatCOP, cn, STATUS_LABELS...
-│   └── seed-data.ts # Datos ficticios colombianos
-└── types/index.ts   # TypeScript types
-```
-
----
-
-## 🔧 Variables de entorno
-
-| Variable | Descripción |
-|----------|-------------|
-| `NEXT_PUBLIC_SUPABASE_URL` | URL de tu proyecto Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key pública de Supabase |
-| `RESEND_API_KEY` | API key de Resend para emails |
-| `NEXT_PUBLIC_APP_URL` | URL de tu app (localhost o dominio) |
-
----
-
-## 📧 Configurar envío de emails (Resend)
-
-1. Crea cuenta en [resend.com](https://resend.com)
-2. Obtén tu API key
-3. Agrega al `.env.local`:
-   ```env
-   RESEND_API_KEY=re_xxxxxxxxxxxx
-   ```
-4. El endpoint de envío está en `src/app/api/invoices/send/route.ts`
-
----
-
-## 🚢 Deploy en Vercel
+### Paso 4: Commit + push (2 min)
 
 ```bash
-npx vercel
+git add .
+
+git commit -m "feat: integrar logo oficial FlowBill en landing, login y sidebar
+
+- Replace generic FileText icon with official logo.png
+- Add reusable Logo and LogoIcon components
+- Configure next/image with unoptimized: true for local images
+- Update landing footer with official logo
+- Update login header with official logo (clickeable to home)
+- Update sidebar with official logo (clickeable to dashboard)"
+
+git push origin main
 ```
 
-Agrega las variables de entorno en el dashboard de Vercel.
+---
+
+## 🎯 Qué cambió en cada archivo
+
+### `next.config.mjs`
+Agrega `images: { unoptimized: true }` para que `next/image` funcione con archivos locales sin configuración adicional.
+
+### `src/components/ui/Logo.tsx` (NUEVO)
+Componente reutilizable con 2 variantes:
+- `<Logo />` → Icono + texto "FlowBill"
+- `<LogoIcon />` → Solo icono (para espacios pequeños)
+
+### `src/app/page.tsx` (Landing)
+- Footer: reemplazado `<FileText>` por `<LogoIcon />`
+- Hero mantiene su diseño (no usaba logo)
+
+### `src/app/login/page.tsx`
+- Header: reemplazado `<FileText>` por `<Logo href="/" />`
+- Logo es clickeable (lleva a landing)
+- Eliminado import de `FileText` (ya no se usa en este archivo)
+
+### `src/components/layout/Sidebar.tsx`
+- Header: reemplazado `<FileText>` por `<LogoIcon />`
+- Logo es clickeable (lleva a /dashboard)
+- Mantenidos todos los demás elementos (navegación, usuario, etc.)
 
 ---
 
-## 📄 SQL Files
+## ✅ Verificación post-deploy
 
-- `supabase/schema.sql` — Schema completo con tablas, RLS, triggers y vistas
-- `supabase/seed.sql` — Datos ficticios colombianos para desarrollo
+| Test | URL | Qué esperar |
+|------|-----|-------------|
+| Landing | `/` | Logo en footer (no ícono genérico) |
+| Login | `/login` | Logo oficial arriba, clickeable |
+| Dashboard | `/dashboard` | Logo en sidebar, clickeable |
+| Favicon | pestaña navegador | Icono azul visible |
+| Console | F12 | Sin error 404 de favicon.ico |
 
 ---
 
-Hecho con ❤️ para agencias creativas colombianas.
+## 🚨 Troubleshooting
+
+### Error: "Module not found: '@/components/ui/Logo'"
+
+**Causa:** El archivo `Logo.tsx` no se creó correctamente.
+
+**Solución:** Verifica que existe `src/components/ui/Logo.tsx` con el contenido del ZIP.
+
+### Error: "Image with src '/logo.png' must use width and height"
+
+**Causa:** `next/image` requiere configuración.
+
+**Solución:** Verifica que `next.config.mjs` tenga `images: { unoptimized: true }`.
+
+### El logo no aparece (imagen rota)
+
+**Causa:** `logo.png` no está en `public/`.
+
+**Solución:**
+```bash
+dir public\logo.png
+```
+Si no existe, súbelo manualmente.
+
+### El logo se ve grande o desproporcionado
+
+**Causa:** El `logo.png` que generaste tiene formato rectangular.
+
+**Solución:** El componente `<LogoIcon>` usa `width` y `height` iguales (cuadrado). Si tu logo es rectangular, deberás:
+- Recortarlo a cuadrado en Canva
+- O ajustar las proporciones en el componente
 
 ---
 
-## 🌐 Portal del Cliente
+## 💡 Próximos pasos
 
-FlowBill incluye un portal independiente para que tus clientes vean el avance de sus proyectos, aprueben entregables y descarguen facturas.
+Después de completar este fix:
 
-### Rutas del portal
+1. **og-image.png** → Crea imagen 1200×630 con tu logo para preview social
+2. **Google Search Console** → Registra tu sitio para SEO
+3. **Post LinkedIn Semana 1** → Empieza a generar tráfico
 
-| Ruta | Descripción |
-|------|-------------|
-| `/portal` | Login del cliente |
-| `/portal/dashboard` | Resumen: proyectos, alertas, actividad |
-| `/portal/projects` | Lista de proyectos con semáforo de salud |
-| `/portal/projects?id=XXX` | Detalle: tareas, aprobaciones y comentarios |
-| `/portal/invoices` | Facturas con vista y descarga PDF |
+---
 
-### Credenciales demo del portal
-
-Contraseña para todos los clientes: `cliente123`
-
-| Email | Empresa |
-|-------|---------|
-| agomez@horizonte.com.co | Constructora Horizonte SAS |
-| mherrera@novamar.co | Distribuidora NovaMar Ltda |
-| scastro@invandinas.com | Inversiones Andinas SA |
-| lvargas@santarosa.med.co | Clínica Santa Rosa SAS |
-
-### Funcionalidades del portal
-
-- **Dashboard personalizado** con saludo, KPIs y actividad reciente
-- **Semáforo de salud** por proyecto (🟢 En tiempo / 🟡 En riesgo / 🔴 Atrasado)
-- **Aprobación de entregables** — el cliente aprueba o solicita cambios con comentario
-- **Historial de comentarios** por tarea
-- **Vista y descarga de facturas** en formato PDF
-- **Alertas automáticas** de facturas vencidas y entregables pendientes
-
-### Acceso desde el panel admin
-
-En el sidebar del panel de administración encontrarás el enlace **"Portal del cliente"** que abre el portal en una nueva pestaña.
+¡Tu branding oficial está completamente integrado! 🎉

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, Zap, Shield, Users, FileText, BarChart3 } from 'lucide-react'
+import { LogoIcon } from '@/components/ui/Logo'
 
 export const metadata = {
   title: 'FlowBill — Sistema de gestión de proyectos y facturación para agencias',
@@ -201,10 +202,8 @@ export default function LandingPage() {
       <footer className="bg-gray-900 py-10">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                <FileText className="text-white" size={16} />
-              </div>
+            <div className="flex items-center gap-2.5">
+              <LogoIcon size={32} />
               <span className="text-white font-extrabold">FlowBill</span>
             </div>
             <div className="text-xs text-gray-400">
