@@ -116,10 +116,18 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-gray-50 to-purple-50 relative">
       <div className="w-96 relative z-10">
-        {/* Logo */}
+        {/* Logo oficial — solo imagen, más grande, sin texto redundante */}
         <div className="text-center mb-8">
-          <Logo href="/" size={48} />
-          <p className="text-gray-500 text-sm mt-2">Gestión de proyectos y facturación</p>
+          <a href="/" className="inline-block">
+            <img
+              src="/logo.png"
+              alt="FlowBill — Sistema de gestión de proyectos y facturación"
+              width={180}
+              height={180}
+              className="mx-auto rounded-2xl"
+            />
+          </a>
+          <p className="text-gray-500 text-sm mt-3">Gestión de proyectos y facturación</p>
         </div>
 
         {/* Card */}
