@@ -349,7 +349,7 @@ function ProjectDetail({
         </div>
 
         {/* Meta */}
-        <div className="grid grid-cols-3 gap-3 pt-4 border-t border-gray-100">
+        <div className="grid grid-cols-1 gap-3 pt-4 border-t border-gray-100 sm:grid-cols-3">
           {[
             { l: 'Inicio',      v: project.start_date ?? '—' },
             { l: 'Entrega',     v: project.due_date   ?? '—' },

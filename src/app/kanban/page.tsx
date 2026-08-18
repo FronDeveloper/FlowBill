@@ -116,7 +116,7 @@ function KanbanContent() {
         </div>
 
         {/* Board */}
-        <div className="grid grid-cols-4 gap-3 flex-1 overflow-hidden">
+        <div className="grid grid-cols-1 gap-3 flex-1 overflow-y-auto md:grid-cols-4 md:overflow-hidden">
           {COLUMNS.map(col => {
             const colTasks = filtered.filter(t => t.status === col.id)
             const isOver = dragOverCol === col.id

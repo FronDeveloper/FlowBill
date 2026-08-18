@@ -78,7 +78,7 @@ export default function DashboardPage() {
 
   return (
     <AppLayout>
-      <div className="p-8 max-w-[1200px]">
+      <div className="p-4 sm:p-8 max-w-[1200px]">
         {/* Header */}
         <div className="mb-7">
           <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">Dashboard</h1>
@@ -86,7 +86,7 @@ export default function DashboardPage() {
         </div>
 
         {/* KPIs */}
-        <div className="grid grid-cols-4 gap-4 mb-7">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-7 sm:grid-cols-4">
           {kpis.map((k) => {
             const Icon = k.icon
             return (
@@ -103,7 +103,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Chart + Activity */}
-        <div className="grid grid-cols-[2fr_1fr] gap-5 mb-5">
+        <div className="grid grid-cols-1 gap-5 mb-5 lg:grid-cols-[2fr_1fr]">
           {/* Revenue chart */}
           <div className="card p-6">
             <div className="mb-5">

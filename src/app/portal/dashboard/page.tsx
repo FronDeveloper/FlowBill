@@ -67,7 +67,7 @@ export default function PortalDashboardPage() {
       </div>
 
       {/* Summary KPIs */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 gap-3 mb-8 sm:grid-cols-3 sm:gap-4">
         {[
           {
             label: 'Proyectos activos',
@@ -129,7 +129,7 @@ export default function PortalDashboardPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-[3fr_2fr] gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
         {/* Projects */}
         <div>
           <div className="flex items-center justify-between mb-4">

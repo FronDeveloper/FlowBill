@@ -267,7 +267,7 @@ export default function InvoicesPage() {
         </div>
 
         {/* Summary cards */}
-        <div className="grid grid-cols-3 gap-4 mb-6">
+        <div className="grid grid-cols-1 gap-3 mb-6 sm:grid-cols-3 sm:gap-4">
           {[
             { label: 'Total cobrado',    value: totals.cobrado,   color: 'text-green-600' },
             { label: 'Por cobrar',       value: totals.pendiente, color: 'text-blue-600' },
@@ -372,7 +372,7 @@ function InvoiceFormFields({
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 mb-5">
+      <div className="grid grid-cols-1 gap-3 mb-5 sm:grid-cols-2">
         <div>
           <label className="label">Número de factura</label>
           <input value={form.invoice_number} onChange={e => setForm(f => ({ ...f, invoice_number: e.target.value }))} className="input" />
@@ -385,14 +385,14 @@ function InvoiceFormFields({
             ))}
           </select>
         </div>
-        <div className="col-span-2">
+        <div className="col-span-1 sm:col-span-2">
           <label className="label">Cliente *</label>
           <select value={form.client_id} onChange={e => setForm(f => ({ ...f, client_id: e.target.value }))} className="input">
             <option value="">Seleccionar cliente</option>
             {DEMO_CLIENTS.map(c => <option key={c.id} value={c.id}>{c.name} — {c.company}</option>)}
           </select>
         </div>
-        <div className="col-span-2">
+        <div className="col-span-1 sm:col-span-2">
           <label className="label">Proyecto (opcional)</label>
           <select value={form.project_id ?? ''} onChange={e => setForm(f => ({ ...f, project_id: e.target.value }))} className="input">
             <option value="">Sin proyecto asociado</option>

@@ -167,8 +167,8 @@ export default function ProjectsPage() {
         title={(form as any).id ? 'Editar proyecto' : 'Nuevo proyecto'}
         maxWidth="max-w-xl"
       >
-        <div className="grid grid-cols-2 gap-3">
-          <div className="col-span-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="col-span-1 sm:col-span-2">
             <label className="label">Nombre del proyecto *</label>
             <input
               value={form.name}
@@ -177,7 +177,7 @@ export default function ProjectsPage() {
               placeholder="Ej: Sitio Web Corporativo"
             />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-1 sm:col-span-2">
             <label className="label">Cliente *</label>
             <select
               value={form.client_id}
@@ -228,7 +228,7 @@ export default function ProjectsPage() {
               className="input"
             />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-1 sm:col-span-2">
             <label className="label">Descripción</label>
             <textarea
               value={form.description ?? ''}
@@ -240,7 +240,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* Preview URL field */}
-          <div className="col-span-2">
+          <div className="col-span-1 sm:col-span-2">
             <label className="label flex items-center gap-1.5">
               <ExternalLink size={11} className="text-blue-500" />
               URL de vista previa

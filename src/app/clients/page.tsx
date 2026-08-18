@@ -75,7 +75,7 @@ export default function ClientsPage() {
           </div>
 
           {/* Info cards */}
-          <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 gap-3 mb-6 sm:grid-cols-3 sm:gap-4">
             {[
               { label: 'NIT', value: client.nit },
               { label: 'Email', value: client.email },
@@ -88,7 +88,7 @@ export default function ClientsPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-[2fr_1fr] gap-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[2fr_1fr]">
             {/* Projects */}
             <div className="card">
               <div className="px-5 py-4 border-b border-gray-100 font-bold text-sm text-gray-900">
@@ -257,9 +257,9 @@ function ClientFormFields({
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 mb-3">
+      <div className="grid grid-cols-1 gap-3 mb-3 sm:grid-cols-2">
         {fields.map(({ key, label, full }) => (
-          <div key={key} className={full ? 'col-span-2' : ''}>
+          <div key={key} className={full ? 'col-span-1 sm:col-span-2' : ''}>
             <label className="label">{label}</label>
             <input
               value={(form[key] as string) ?? ''}
@@ -280,7 +280,7 @@ function ClientFormFields({
             ))}
           </select>
         </div>
-        <div className="col-span-2">
+        <div className="col-span-1 sm:col-span-2">
           <label className="label">Notas internas</label>
           <textarea
             value={form.notes ?? ''}

@@ -58,7 +58,7 @@ export default function ReportsPage() {
 
   return (
     <AppLayout>
-      <div className="p-8 max-w-[1100px]">
+      <div className="p-4 sm:p-8 max-w-[1100px]">
         {/* Header */}
         <div className="mb-7">
           <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">Reportes financieros</h1>
@@ -66,7 +66,7 @@ export default function ReportsPage() {
         </div>
 
         {/* KPIs */}
-        <div className="grid grid-cols-3 gap-4 mb-7">
+        <div className="grid grid-cols-1 gap-3 mb-7 sm:grid-cols-3 sm:gap-4">
           {[
             { label: 'Total facturado',  value: formatCOP(totalFact), sub: 'histórico acumulado' },
             { label: 'Total cobrado',    value: formatCOP(totalPaid), sub: 'facturas pagadas' },
@@ -81,7 +81,7 @@ export default function ReportsPage() {
         </div>
 
         {/* Charts row 1 */}
-        <div className="grid grid-cols-[3fr_2fr] gap-5 mb-5">
+        <div className="grid grid-cols-1 gap-5 mb-5 lg:grid-cols-[3fr_2fr]">
           {/* Area chart: ingresos por mes */}
           <div className="card p-6">
             <h3 className="font-bold text-gray-900 text-sm mb-1">Ingresos por mes</h3>
