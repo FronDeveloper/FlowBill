@@ -22,7 +22,7 @@ import {
   ChevronDown,
   MapPin,
 } from 'lucide-react'
-import { LogoIcon } from '@/components/ui/Logo'
+import { LogoWordmark } from '@/components/ui/Logo'
 import { LandingNavbar } from '@/components/landing/LandingNavbar'
 import { ContactForm } from '@/components/landing/ContactForm'
 
@@ -645,8 +645,7 @@ export default function LandingPage() {
             {/* Marca */}
             <div>
               <div className="flex items-center gap-2.5 mb-3">
-                <LogoIcon size={32} />
-                <span className="text-white font-extrabold text-lg">FlowBill</span>
+                <LogoWordmark height={40} variant="light" />
               </div>
               <p className="text-xs text-gray-400 leading-relaxed max-w-xs">
                 Sistema de gestión de proyectos y facturación para agencias creativas. Hecho en Colombia, con IVA

@@ -64,3 +64,30 @@ export function LogoIcon({ size = 32, className }: { size?: number; className?: 
     />
   )
 }
+
+/**
+ * Logo horizontal completo (icono + nombre "FlowBill") en un solo archivo.
+ * Reemplaza el conjunto "LogoIcon + texto". Se controla por altura (px).
+ * variant="light" es la versión con letras blancas para fondos oscuros.
+ */
+export function LogoWordmark({
+  height = 36,
+  variant = 'default',
+  className,
+}: {
+  height?: number
+  variant?: 'default' | 'light'
+  className?: string
+}) {
+  return (
+    <Image
+      src={variant === 'light' ? '/logo-flowbill-blanco.png' : '/logo-flowbill.png'}
+      alt="FlowBill"
+      width={695}
+      height={182}
+      priority
+      style={{ height, width: 'auto' }}
+      className={cn('flex-shrink-0', className)}
+    />
+  )
+}

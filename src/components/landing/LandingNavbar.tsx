@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Menu, X, ArrowRight } from 'lucide-react'
-import { LogoIcon } from '@/components/ui/Logo'
+import { LogoWordmark } from '@/components/ui/Logo'
 
 const NAV_LINKS = [
   { label: 'Características', href: '#caracteristicas' },
@@ -27,8 +27,7 @@ export function LandingNavbar() {
       <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Navegación principal">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-          <LogoIcon size={32} />
-          <span className="text-lg font-extrabold text-gray-900 tracking-tight">FlowBill</span>
+          <LogoWordmark height={36} />
         </Link>
 
         {/* Links — escritorio */}

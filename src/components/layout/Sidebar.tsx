@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Avatar } from '@/components/ui/Avatar'
-import { LogoIcon } from '@/components/ui/Logo'
+import { LogoWordmark } from '@/components/ui/Logo'
 import { DEMO_TEAM } from '@/lib/seed-data'
 import {
   LayoutDashboard, Users, FolderKanban, SquareKanban,
@@ -64,10 +64,9 @@ export function Sidebar() {
       <div className="px-4 py-4 border-b border-gray-100">
         <div className="flex items-center justify-between gap-2.5">
           <Link href="/dashboard" onClick={closeMenu} className="flex items-center gap-2.5">
-          <LogoIcon size={32} />
           <div>
-            <div className="text-sm font-extrabold text-gray-900 tracking-tight">FlowBill</div>
-            <div className="text-[9px] text-gray-400 font-medium -mt-0.5">Agency Suite</div>
+            <LogoWordmark height={30} />
+            <div className="text-[9px] text-gray-400 font-medium mt-0.5">Agency Suite</div>
           </div>
           </Link>
           <button
