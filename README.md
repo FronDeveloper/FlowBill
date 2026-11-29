@@ -89,7 +89,7 @@ npm run build        # Build de producción
 
 ## Pruebas
 
-La suite (`tests/`) cubre la lógica de negocio real del sistema:
+La suite (`src/**/*.test.ts`) cubre la lógica de negocio real del sistema:
 
 - **Facturación:** cálculo de subtotal, IVA 19% redondeado y total (`calculateInvoiceTotals`) y coherencia matemática de las 15 facturas demo
 - **Datos demo:** integridad referencial entre clientes, proyectos, tareas y facturas
