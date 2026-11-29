@@ -169,7 +169,7 @@ export default function SettingsPage() {
             </div>
 
             <p className="text-xs text-gray-400 mt-4">
-              💡 Los PDFs se generan con jsPDF usando esta plantilla. Instala <code className="bg-gray-100 px-1 rounded">jspdf</code> y <code className="bg-gray-100 px-1 rounded">jspdf-autotable</code> para habilitar la exportación.
+              💡 La vista PDF se genera con la impresión del navegador (Ctrl+P → “Guardar como PDF”) sobre esta plantilla. La generación nativa de PDF con <code className="bg-gray-100 px-1 rounded">jsPDF</code> está planeada como mejora.
             </p>
           </div>
         )}

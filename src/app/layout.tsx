@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: 'FlowBill',
     title: 'FlowBill — De Excel caótico a sistema que automatiza tu agencia',
-    description: 'Sistema integral de gestión de proyectos y facturación para agencias creativas. 7 módulos en producción: dashboard, clientes, proyectos, kanban, facturación, reportes y portal del cliente.',
+    description: 'Sistema integral de gestión de proyectos y facturación para agencias creativas. Demo funcional con 7 módulos: dashboard, clientes, proyectos, kanban, facturación, reportes y portal del cliente.',
     images: [
       {
         url: '/og-image.png',
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'FlowBill — Sistema de gestión para agencias',
-    description: 'De Excel caótico a sistema que automatiza tu agencia. 7 módulos en producción.',
+    description: 'De Excel caótico a sistema que organiza tu agencia. Demo funcional con 7 módulos.',
     images: ['/og-image.png'],
     creator: '@wilsonvalenciadev',
   },

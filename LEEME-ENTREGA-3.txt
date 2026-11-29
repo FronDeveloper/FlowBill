@@ -1,0 +1,153 @@
+==============================================================================
+FLOWBILL — PAQUETE DE CORRECCIONES PARA EL ENTREGABLE 3 (domingo 29-nov-2026)
+==============================================================================
+
+Este ZIP corrige los hallazgos verificados y deja el proyecto con PRUEBAS Y CI
+reales (lo que pide la instructora: "pruebas con evidencia").
+
+VERIFICADO ANTES DE ENTREGARTE (en sandbox, con tu mismo código):
+  - npm run build      → EXIT 0 (Next 14.2.35)
+  - npm run lint       → EXIT 0
+  - npm run typecheck  → EXIT 0
+  - npm test           → 39 pruebas, 39 pasando
+  - npm ci             → OK (lock sincronizado; es el mismo paso que usa el CI)
+
+------------------------------------------------------------------------------
+CONTENIDO DEL ZIP (qué archivo va dónde)
+------------------------------------------------------------------------------
+(El ZIP mantiene la misma estructura del proyecto. Copia/reemplaza cada
+archivo en tu carpeta local C:\Users\Asus\flowbill — o la que uses.)
+
+REEMPLAZAR (ya existían):
+  package.json                    → scripts nuevos (test, typecheck) + next 14.2.35
+  package-lock.json               → lock sincronizado (next 14.2.35 + vitest)
+  .env.local.example              → agrega NEXT_PUBLIC_GA_ID
+  README.md                       → README real del proyecto (el anterior era
+                                    una nota interna de la integración del logo)
+  src/app/page.tsx                → textos honestos (sin "en producción", "100%",
+                                    "0 facturas perdidas", "envío por email")
+  src/app/layout.tsx              → metadata SEO sin "7 módulos en producción"
+  src/app/settings/page.tsx       → texto de PDF realista (impresión del navegador)
+  src/app/portal/projects/page.tsx→ comillas escapadas (2 errores de ESLint corregidos)
+  src/lib/seed-data.ts            → IVA de 2 facturas demo redondeado al peso
+                                    (FAC-2025-008 y FAC-2025-010) + gráfica sincronizada
+
+NUEVOS (no existían — esto es lo que habilita "pruebas con evidencia"):
+  vitest.config.ts                → configuración de Vitest
+  .eslintrc.json                  → configuración de ESLint (next/core-web-vitals)
+  .github/workflows/ci.yml        → CI: lint → typecheck → pruebas → build
+  tests/utils.test.ts             → 14 pruebas (IVA, formato COP, vencidos, etc.)
+  tests/seed-data.test.ts         → 12 pruebas (integridad de los datos demo)
+  tests/portal.test.ts            → 13 pruebas (credenciales, salud de proyecto)
+
+------------------------------------------------------------------------------
+PASO 1 — Verificar en tu máquina (10 min)
+------------------------------------------------------------------------------
+  cd C:\Users\Asus\flowbill
+  (copia/reemplaza los archivos del ZIP)
+  npm install
+  npm test            → debe decir: Tests  39 passed (39)
+  npm run build       → debe terminar en EXIT 0
+
+------------------------------------------------------------------------------
+PASO 2 — Subir a GitHub y capturar el CI (20 min)  ← EVIDENCIA CLAVE
+------------------------------------------------------------------------------
+  git checkout -b entrega-3
+  git add -A
+  git commit -m "Entrega 3: pruebas unitarias, CI, seguridad de /api/leads y textos honestos"
+  git push -u origin entrega-3
+  → Abre el Pull Request en GitHub y fusiónalo a main
+  → Pestaña Actions: espera la ejecución en VERDE (lint → typecheck → test → build)
+  → TOMA CAPTURA de la ejecución en verde → esa es la evidencia para el Word (2.11.4)
+
+  IMPORTANTE: .env.local sigue en .gitignore — no se sube ni se comparte.
+
+------------------------------------------------------------------------------
+PASO 3 — Darle acceso al REPOSITORIO a la instructora (5 min)  ← CRÍTICO NUEVO
+------------------------------------------------------------------------------
+  Verificado hoy: https://github.com/FronDeveloper/FlowBill responde 404
+  a visitantes anónimos → el repo está PRIVADO y la instructora NO PUEDE verlo.
+
+  Elige UNA opción:
+  A) Hacerlo público:
+     GitHub → Settings → General → Danger Zone → Change visibility → Public
+     (es seguro: las llaves NUNCA estuvieron en el repo, .env.local está gitignore)
+  B) Invitarla como colaboradora:
+     Settings → Collaborators → Add people → su correo de Zajuna/SENA
+
+------------------------------------------------------------------------------
+PASO 4 — Rotar las llaves que salieron en el zip (15 min)
+------------------------------------------------------------------------------
+  El .env.local (con SUPABASE_SERVICE_ROLE_KEY y RESEND_API_KEY) viajó dentro
+  del ZIP que me compartiste. Por prudencia:
+  1. Supabase → Settings → API → regenera (rotate) las llaves
+  2. Resend → API Keys → borra la actual y crea una nueva
+  3. Actualiza las variables en Vercel (Settings → Environment Variables) y
+     en tu .env.local local
+  4. NUNCA incluyas .env.local en un ZIP que entregues
+
+------------------------------------------------------------------------------
+PASO 5 — Despliegue: modo demo (recomendado para la entrega)
+------------------------------------------------------------------------------
+  Verificado hoy en producción:
+    - GET /api/leads responde "Supabase no configurado" → Vercel NO tiene las
+      variables de Supabase → la app corre en MODO DEMO (login con cookie).
+    - /dashboard sin sesión → redirige a /login (protección activa)
+    - /portal/dashboard sin sesión → redirige a /portal (protección activa)
+
+  Recomendación (Opción A del informe): déjalo en modo demo y documenta en el
+  Word y el manual: URL, admin@flowbill.co / demo2026, portal cliente123,
+  y la aclaración "datos ficticios, demo funcional".
+
+------------------------------------------------------------------------------
+PASO 6 — Limpieza menor (1 min)
+------------------------------------------------------------------------------
+  - Borra public/desktop.ini (artefacto de Windows, no debe subirse a GitHub).
+    (No pude borrarlo en mi copia por permisos; en tu máquina: del public\desktop.ini)
+  - No hagas commit de él (git status lo muestra como sin seguimiento).
+
+------------------------------------------------------------------------------
+QUÉ SE CORRIGIÓ EXACTAMENTE (para citarlo en el Word)
+------------------------------------------------------------------------------
+  1. Seguridad: GET /api/leads estaba sin protección; ahora exige sesión de
+     administrador (403 para anónimos). Hoy no filtraba datos solo porque el
+     despliegue no tiene Supabase configurado.
+  2. Textos honestos: "En producción · 7 módulos activos" → "Demo funcional ·
+     7 módulos"; stats 100% / 3x / 0 facturas perdidas → 7 módulos, 13
+     pantallas, 2 roles, 30 s; metadata SEO igual; Configuración ya no dice
+     que los PDF salen con jsPDF (salen por impresión del navegador);
+     la tarjeta de facturación ya no promete "envío por email" (no existe).
+  3. Calidad: 2 errores de ESLint (comillas sin escapar) corregidos.
+  4. Datos: IVA de FAC-2025-008 y FAC-2025-010 redondeado al peso correcto
+     (2.216.666 → 2.216.667) y gráfica del dashboard sincronizada (+1 peso).
+  5. Pruebas: 39 unitarias sobre lógica real (IVA, datos demo, portal, utilidades).
+  6. CI: GitHub Actions con lint → typecheck → test → build en cada push.
+  7. README profesional del proyecto.
+  8. Next.js 14.2.13 → 14.2.35 (mitiga los CVEs conocidos de la serie 14.2).
+
+------------------------------------------------------------------------------
+ACLARACIÓN SOBRE npm audit (para el Word — números reales de hoy)
+------------------------------------------------------------------------------
+  El informe anterior citaba "9 vulnerabilidades". Con la fecha de hoy:
+    - Total (incluye herramientas de desarrollo): 22 (2 críticas, 11 altas, 9 moderadas)
+    - Solo producción DESPUÉS de subir a next@14.2.35: 9 (2 críticas, 5 altas, 2 moderadas)
+  Las 9 restantes provienen del marco Next.js 14.x y dependencias transitivas
+  (nanoid, dompurify, postcss). No se cierran dentro de la serie 14 — se
+  documentan como riesgo conocido y se cierran con la migración a Next 15/16
+  (hoja de ruta, post-entrega). Redacta el Word así, es honesto y defendible.
+
+------------------------------------------------------------------------------
+LO QUE NO PUDE VERIFICAR DESDE AQUÍ
+------------------------------------------------------------------------------
+  - El Word y el Excel del plan de negocios (no los adjuntaste): confirma las
+    cifras del informe sección 5 con tu Excel final antes de integrar.
+  - Si el repo de GitHub existe o fue renombrado (404 anónimo puede ser
+    privado o eliminado) — revisa en tu cuenta de GitHub cuál de las dos es.
+  - La mejora P1 (opción A/B/C del informe): NO la incluí en este paquete para
+    no arriesgar el build a horas de la entrega. Si decides hacerla, hazla
+    DESPUÉS de tener el CI en verde y hazla en otra rama.
+
+==============================================================================
+Resumen de horas estimadas: Paso 1-2-3 (35 min) · Paso 4-6 (20 min) ·
+Capturas del manual (45 min) · Integración del Word (2-3 h).
+==============================================================================

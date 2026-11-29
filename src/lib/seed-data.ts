@@ -188,10 +188,10 @@ export const DEMO_INVOICES: Invoice[] = [
   { id: 'f9',  invoice_number: 'FAC-2025-005', project_id: 'p6',  client_id: 'c4', status: 'pagada',  issue_date: '2025-02-17', due_date: '2025-03-17', subtotal: 7333333,  tax_rate: 19, tax_amount: 1393333, total: 8726666,  notes: 'Anticipo 33% — Dashboard Financiero' },
   { id: 'f10', invoice_number: 'FAC-2025-006', project_id: 'p6',  client_id: 'c4', status: 'enviada', issue_date: '2025-04-01', due_date: '2025-05-01', subtotal: 7333333,  tax_rate: 19, tax_amount: 1393333, total: 8726666,  notes: 'Segundo pago 33% — Dashboard' },
   { id: 'f11', invoice_number: 'FAC-2025-007', project_id: 'p4',  client_id: 'c2', status: 'enviada', issue_date: '2025-03-16', due_date: '2025-04-16', subtotal: 2250000,  tax_rate: 19, tax_amount: 427500,  total: 2677500,  notes: 'Anticipo 50% — Fotografía de Producto' },
-  { id: 'f12', invoice_number: 'FAC-2025-008', project_id: 'p8',  client_id: 'c5', status: 'pagada',  issue_date: '2025-03-03', due_date: '2025-04-03', subtotal: 11666666, tax_rate: 19, tax_amount: 2216666, total: 13883332, notes: 'Anticipo 33% — Portal Pacientes' },
+  { id: 'f12', invoice_number: 'FAC-2025-008', project_id: 'p8',  client_id: 'c5', status: 'pagada',  issue_date: '2025-03-03', due_date: '2025-04-03', subtotal: 11666666, tax_rate: 19, tax_amount: 2216667, total: 13883333, notes: 'Anticipo 33% — Portal Pacientes' },
   { id: 'f13', invoice_number: 'FAC-2024-005', project_id: 'p5',  client_id: 'c3', status: 'vencida', issue_date: '2025-02-03', due_date: '2025-03-03', subtotal: 4900000,  tax_rate: 19, tax_amount: 931000,  total: 5831000,  notes: 'Anticipo 50% — Branding Tecnovalle' },
   { id: 'f14', invoice_number: 'FAC-2025-009', project_id: 'p11', client_id: 'c7', status: 'vencida', issue_date: '2025-03-12', due_date: '2025-04-12', subtotal: 4100000,  tax_rate: 19, tax_amount: 779000,  total: 4879000,  notes: 'Anticipo 50% — Landing Page' },
-  { id: 'f15', invoice_number: 'FAC-2025-010', project_id: 'p8',  client_id: 'c5', status: 'borrador',issue_date: '2025-04-15', due_date: '2025-05-15', subtotal: 11666666, tax_rate: 19, tax_amount: 2216666, total: 13883332, notes: 'Segundo pago 33% — Portal Pacientes (pendiente revisión)' },
+  { id: 'f15', invoice_number: 'FAC-2025-010', project_id: 'p8',  client_id: 'c5', status: 'borrador',issue_date: '2025-04-15', due_date: '2025-05-15', subtotal: 11666666, tax_rate: 19, tax_amount: 2216667, total: 13883333, notes: 'Segundo pago 33% — Portal Pacientes (pendiente revisión)' },
 ]
 
 export const MONTHLY_REVENUE = [
@@ -199,7 +199,7 @@ export const MONTHLY_REVENUE = [
   { month: 'Dic 24', pagado: 16710000, pendiente: 0 },
   { month: 'Ene 25', pagado: 8330000,  pendiente: 0 },
   { month: 'Feb 25', pagado: 8726666,  pendiente: 5831000 },
-  { month: 'Mar 25', pagado: 13883332, pendiente: 7437500 },
+  { month: 'Mar 25', pagado: 13883333, pendiente: 7437500 },
   { month: 'Abr 25', pagado: 3570000,  pendiente: 13485666 },
 ]
 

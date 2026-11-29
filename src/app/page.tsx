@@ -4,7 +4,7 @@ import { LogoIcon } from '@/components/ui/Logo'
 
 export const metadata = {
   title: 'FlowBill — Sistema de gestión de proyectos y facturación para agencias',
-  description: 'Convierte el caos de Excel y WhatsApp en un sistema que automatiza tu operación. 7 módulos en producción: dashboard, clientes, proyectos, kanban, facturación, reportes y portal del cliente.',
+  description: 'Convierte el caos de Excel y WhatsApp en un sistema que organiza tu operación. Demo funcional con 7 módulos: dashboard, clientes, proyectos, kanban, facturación, reportes y portal del cliente.',
   alternates: { canonical: 'https://flowbill-web.vercel.app/' },
 }
 
@@ -18,7 +18,7 @@ export default function LandingPage() {
             <div>
               <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
                 <span className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
-                En producción · 7 módulos activos
+                Demo funcional · 7 módulos
               </div>
               <h1 className="text-5xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
                 De Excel caótico a <span className="text-blue-600">sistema que automatiza</span> tu agencia
@@ -117,19 +117,19 @@ export default function LandingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
               <div className="text-3xl font-extrabold text-gray-900">7</div>
-              <div className="text-xs text-gray-500 mt-1">Módulos en producción</div>
+              <div className="text-xs text-gray-500 mt-1">Módulos integrados</div>
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-gray-900">100%</div>
-              <div className="text-xs text-gray-500 mt-1">Facturación automatizada</div>
+              <div className="text-3xl font-extrabold text-gray-900">13</div>
+              <div className="text-xs text-gray-500 mt-1">Pantallas funcionales</div>
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-gray-900">3x</div>
-              <div className="text-xs text-gray-500 mt-1">Más rápido que Excel</div>
+              <div className="text-3xl font-extrabold text-gray-900">2</div>
+              <div className="text-xs text-gray-500 mt-1">Roles: agencia y cliente</div>
             </div>
             <div>
-              <div className="text-3xl font-extrabold text-gray-900">0</div>
-              <div className="text-xs text-gray-500 mt-1">Facturas perdidas</div>
+              <div className="text-3xl font-extrabold text-gray-900">30 s</div>
+              <div className="text-xs text-gray-500 mt-1">Para probar la demo</div>
             </div>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function LandingPage() {
               { icon: BarChart3, color: 'bg-blue-50 text-blue-600', title: 'Dashboard en tiempo real', desc: 'KPIs, ingresos, facturas pendientes y tareas vencidas en una sola pantalla.' },
               { icon: Users, color: 'bg-purple-50 text-purple-600', title: 'Gestión de clientes', desc: 'CRUD completo con historial de proyectos, facturas y comunicación.' },
               { icon: FileText, color: 'bg-green-50 text-green-600', title: 'Proyectos y Kanban', desc: 'Drag & drop de tareas, asignación de equipo y progreso visual.' },
-              { icon: Zap, color: 'bg-yellow-50 text-yellow-600', title: 'Facturación con IVA', desc: 'Genera facturas con cálculo automático de IVA 19%, vista PDF y envío por email.' },
+              { icon: Zap, color: 'bg-yellow-50 text-yellow-600', title: 'Facturación con IVA', desc: 'Genera facturas con cálculo automático de IVA 19% y vista imprimible a PDF desde el navegador.' },
               { icon: BarChart3, color: 'bg-red-50 text-red-600', title: 'Reportes financieros', desc: 'Gráficas de ingresos, gastos por categoría y rentabilidad por proyecto.' },
               { icon: Shield, color: 'bg-indigo-50 text-indigo-600', title: 'Portal del cliente', desc: 'Tus clientes ven el avance de sus proyectos y aprueban entregables sin llamarte.' },
             ].map((f) => {

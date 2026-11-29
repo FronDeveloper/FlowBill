@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { createServerClient } from '@supabase/ssr'
 
 // ─── Cliente admin de Supabase (con service_role para insertar leads) ──────
 // Nota: usamos SERVICE_ROLE_KEY para bypass RLS en inserción de leads públicos
@@ -19,11 +20,56 @@ function getSupabaseAdmin() {
   })
 }
 
+// ─── Verifica que la petición GET provenga de un admin autenticado ─────────
+// Sin esta verificación, cualquiera podría listar los emails capturados.
+async function isAdminRequest(request: NextRequest): Promise<boolean> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (!url || !anonKey || url.includes('TU_PROJECT') || url.includes('placeholder')) {
+    return false
+  }
+
+  try {
+    const supabase = createServerClient(url, anonKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll()
+        },
+        setAll() {
+          // Una ruta API de solo lectura no necesita persistir cookies de sesión
+        },
+      },
+    })
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
+    if (!user) return false
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single()
+
+    return profile?.role === 'admin'
+  } catch {
+    return false
+  }
+}
+
 // ─── POST /api/leads — Guardar un nuevo lead ───────────────────────────────
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { email, source = 'login_modal' } = body
+    const rawEmail = typeof body.email === 'string' ? body.email : ''
+    const email = rawEmail.trim().slice(0, 254)
+    const source =
+      typeof body.source === 'string' && body.source.length > 0
+        ? body.source.slice(0, 50)
+        : 'login_modal'
 
     // ─── Validaciones ─────────────────────────────────────────────────────
     if (!email) {
@@ -49,17 +95,17 @@ export async function POST(request: NextRequest) {
       // Verificar si el email ya existe (evitar duplicados)
       const { data: existing } = await supabase
         .from('leads')
-        .select('id, email')
+        .select('id, email, visit_count')
         .eq('email', email.toLowerCase())
         .single()
 
       if (existing) {
         // Ya existe: actualizar timestamp de última actividad
-        const { error: updateError } = await supabase
+        await supabase
           .from('leads')
           .update({
             last_seen_at: new Date().toISOString(),
-            visit_count: (await supabase.from('leads').select('visit_count').eq('id', existing.id).single()).data?.visit_count + 1 || 1,
+            visit_count: (existing.visit_count ?? 0) + 1,
           })
           .eq('id', existing.id)
 
@@ -112,9 +158,8 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// ─── GET /api/leads — Listar leads (protegido, solo admin) ─────────────────
-// Nota: En producción, agregar verificación de auth admin aquí
-export async function GET() {
+// ─── GET /api/leads — Listar leads (SOLO admin autenticado) ────────────────
+export async function GET(request: NextRequest) {
   try {
     const supabase = getSupabaseAdmin()
 
@@ -122,6 +167,13 @@ export async function GET() {
       return NextResponse.json(
         { error: 'Supabase no configurado' },
         { status: 503 }
+      )
+    }
+
+    if (!(await isAdminRequest(request))) {
+      return NextResponse.json(
+        { error: 'No autorizado' },
+        { status: 403 }
       )
     }
 

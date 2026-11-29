@@ -157,7 +157,7 @@ function TaskApprovalCard({
       {/* Prior comment */}
       {approval?.comment && (
         <div className="bg-gray-50 rounded-lg px-3 py-2 mb-3 text-xs text-gray-600 italic border-l-2 border-gray-300">
-          Tu comentario: "{approval.comment}"
+          Tu comentario: &ldquo;{approval.comment}&rdquo;
         </div>
       )}
 
