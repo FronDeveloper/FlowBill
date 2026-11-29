@@ -4,6 +4,15 @@ Demo funcional del proyecto productivo de Wilson Valencia (tecnólogo en Anális
 
 **Demo desplegada:** https://flowbill-web.vercel.app/
 
+## Landing comercial (página de inicio)
+
+La portada pública funciona como web de producto (coherente con el Estudio de Mercados del proyecto productivo):
+
+- **Navbar fijo** con anclas: Características · Cómo funciona · Planes · Servicios · Preguntas · Contacto + acceso directo a la demo (`/login`)
+- **Planes y precios exactos del estudio**: Básico CO$80.000/mes · Profesional CO$150.000/mes · Empresarial CO$300.000/mes, más **FlowBill Setup** (pago único desde CO$500.000) y promociones (10% pago anual, primer mes gratis en Profesional, 50% Setup primeros 10 clientes)
+- **Servicios complementarios** (fichas del Estudio Técnico): FlowBill Support, Consulting, Academy y Dev
+- **FAQ** y sección **Contacto**: formulario (`POST /api/contacto` → tabla `contact_requests` en Supabase) + WhatsApp comercial; los botones comerciales ya no apuntan al portafolio personal del desarrollador
+
 ## Las dos experiencias
 
 ### 1. Agencia (lado interno)
@@ -33,7 +42,7 @@ Los datos son ficticios y se cargan desde `src/lib/seed-data.ts`: el objetivo de
 
 - **Next.js 14 (App Router)** + React 18 + TypeScript
 - **Tailwind CSS** para estilos y **Recharts** para gráficas
-- **Supabase**: autenticación de administrador (Supabase Auth) y captura de leads (`/api/leads` → tabla `leads`); incluye esquema SQL con RLS en `supabase/schema.sql`
+- **Supabase**: autenticación de administrador (Supabase Auth), captura de leads (`/api/leads` → tabla `leads`) y solicitudes comerciales (`/api/contacto` → tabla `contact_requests`); incluye esquema SQL con RLS en `supabase/schema.sql`
 - **Vitest** para pruebas unitarias, **ESLint** + `tsc --noEmit` para calidad
 - Despliegue en **Vercel**
 
@@ -43,10 +52,11 @@ Los datos son ficticios y se cargan desde `src/lib/seed-data.ts`: el objetivo de
 src/
 ├── app/                  # Rutas (App Router): landing, login, admin, portal, api
 │   ├── api/leads/        # POST público + GET protegido para admins
+│   ├── api/contacto/     # POST del formulario comercial de la landing
 │   ├── dashboard|clients|projects|kanban|invoices|reports|settings
 │   ├── portal/           # Portal del cliente (sesión por cookie demo)
 │   └── login/            # Login admin (demo o Supabase Auth)
-├── components/           # UI reutilizable (layout, portal, ui)
+├── components/           # UI reutilizable (layout, landing, portal, ui)
 ├── lib/
 │   ├── seed-data.ts      # Datos demo (clientes, proyectos, facturas…)
 │   ├── portal.ts         # Lógica del portal: salud de proyecto, sesiones, aprobaciones
@@ -93,7 +103,7 @@ El CI (`.github/workflows/ci.yml`) ejecuta en cada push: **lint → typecheck �
 Proyecto configurado para Vercel (zero-config Next.js). Variables de entorno opcionales documentadas en `.env.local.example`:
 
 - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` — activan el modo con Supabase
-- `SUPABASE_SERVICE_ROLE_KEY` — solo servidor, para `POST /api/leads`
+- `SUPABASE_SERVICE_ROLE_KEY` — solo servidor, para `POST /api/leads` y `POST /api/contacto`
 - `NEXT_PUBLIC_APP_URL` — dominio para sitemap/robots
 - `NEXT_PUBLIC_GA_ID` — Google Analytics (opcional)
 

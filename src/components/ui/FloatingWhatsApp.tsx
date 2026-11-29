@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { MessageCircle, X } from 'lucide-react'
 
 const WHATSAPP_NUMBER = '573012821174' // +57 3012821174
-const WHATSAPP_MESSAGE = 'Hola Wilson, vi FlowBill y me interesa personalizarlo para mi agencia. ¿Me cuentas más?'
+const WHATSAPP_MESSAGE = 'Hola, vi FlowBill y me interesa implementarlo en mi agencia. ¿Me cuentan más?'
 
 export function FloatingWhatsApp() {
   const [isVisible, setIsVisible] = useState(false)
@@ -48,7 +48,7 @@ export function FloatingWhatsApp() {
                 ¿Tienes preguntas sobre FlowBill?
               </p>
               <p className="text-[11px] text-gray-500 leading-relaxed">
-                Escríbeme por WhatsApp y te respondo en menos de 24 horas.
+                Escríbenos por WhatsApp y te respondemos en horario hábil (L–V, 8:00–18:00).
               </p>
               <button
                 onClick={handleClick}
@@ -66,7 +66,7 @@ export function FloatingWhatsApp() {
         onClick={handleClick}
         onMouseEnter={() => setShowTooltip(true)}
         className="relative w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 group"
-        title="Escríbeme por WhatsApp"
+        title="Escríbenos por WhatsApp"
         aria-label="Contactar por WhatsApp"
       >
         {/* Anillo de pulso */}
